@@ -275,6 +275,11 @@
     if (/auth\/(popup-closed|cancelled-popup-request|redirect-cancelled)/i.test(text)) {
       return true;
     }
+    /* Flaky mobile networks drop requests; the UI already has retry toasts,
+       so a transient fetch failure must not take over the screen. */
+    if (/Failed to fetch|NetworkError|Load failed|network-request-failed|ERR_NETWORK|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION/i.test(text)) {
+      return true;
+    }
     return false;
   }
 
