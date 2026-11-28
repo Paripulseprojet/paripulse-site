@@ -4535,3 +4535,33 @@ html[data-theme="dark"] .checkout-qr {
   font-size: 14px;
   letter-spacing: 0;
 }
+
+/* Deposit sheet must scroll on short screens instead of clipping. */
+.deposit-modal {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.deposit-modal__dialog {
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: auto 0;
+}
+
+@media (max-width: 575.98px) {
+  .deposit-modal {
+    padding: 0;
+  }
+
+  .deposit-modal__dialog {
+    max-height: 100vh;
+    max-height: 100dvh;
+    min-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+}
