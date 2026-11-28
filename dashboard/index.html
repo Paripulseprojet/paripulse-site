@@ -18,7 +18,7 @@
   <link rel="preload" as="script" href="vendor/firebase/firebase-firestore-compat.js" />
   <link rel="stylesheet" href="css/fonts.css?v=20261125-9" />
   <link rel="stylesheet" href="vendor/tabler/css/tabler.min.css" />
-  <link rel="stylesheet" href="css/styles.css?v=20261128-9" />
+  <link rel="stylesheet" href="css/styles.css?v=20261128-10" />
   <link rel="stylesheet" href="css/select.css?v=20261125-2" />
   <link rel="stylesheet" href="css/theme.css?v=20261125-12" />
   <link rel="stylesheet" href="css/phone-field.css?v=20261125-2" />
@@ -1480,8 +1480,13 @@
           <p class="deposit-field-hint" id="depositReceiptHint">Duplicate receipt IDs are rejected.</p>
 
           <label class="deposit-field-label" for="depositProof">Payment proof (optional)</label>
-          <input class="deposit-receipt" id="depositProof" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" aria-describedby="depositProofHint" />
-          <p class="deposit-field-hint" id="depositProofHint">JPEG, PNG, WebP or PDF up to 1.5 MB. Admins see it before approving.</p>
+          <label class="proof-drop" for="depositProof">
+            <svg class="proof-drop__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4" /><path d="m7 9 5-5 5 5" /><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+            <span class="proof-drop__title" id="depositProofLabel">Upload receipt</span>
+            <span class="proof-drop__hint">PNG, JPG, WebP or PDF · max 1.5 MB</span>
+            <input class="proof-drop__input" id="depositProof" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" aria-describedby="depositProofHint" />
+          </label>
+          <p class="deposit-field-hint" id="depositProofHint">Optional. Admins see it before approving.</p>
           <button class="deposit-test-receipt" type="button" id="depositTestReceipt" hidden>Use a test receipt</button>
 
           <div class="deposit-error" id="depositPayError" role="alert" hidden></div>
